@@ -7,6 +7,8 @@ import org.example.SimpleGrpc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Iterator;
+
 /************************
  * Made by [MR Ferry™]  *
  * on Desember 2025     *
@@ -19,7 +21,14 @@ public class HelloController{
 
 	@GetMapping("/grepec")
 	public String hello(){
-		HelloReply name = service.sayHello(HelloRequest.newBuilder().setName("name").build());
-		return name.getMessage();
+		Iterator<HelloReply> it = service.streamHello(HelloRequest.newBuilder().setName("name").build());
+		int i = 0;
+		StringBuilder sb = new StringBuilder();
+		while(it.hasNext()){
+			HelloReply next = it.next();
+			System.out.println("next.getMessage() " + ++i + ": " + next.getMessage());
+			sb.append(next.getMessage()).append('\n');
+		}
+		return sb.toString();
 	}
 }

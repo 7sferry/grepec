@@ -3,8 +3,10 @@ spring:
     name: grepec-client
   grpc:
     client:
-      default-channel:
-        address: localhost:9091
+      channels:
+        default-channel:
+          address: 127.0.0.1:9091
+          secure: false
     server:
       port: 9092
 server:
