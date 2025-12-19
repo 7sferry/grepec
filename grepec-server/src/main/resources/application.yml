@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: grepec-server
+  grpc:
+    server:
+      port: 9091
+server:
+  port: 3080

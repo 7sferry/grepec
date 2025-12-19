@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: grepec-client
+  grpc:
+    client:
+      default-channel:
+        address: localhost:9091
+    server:
+      port: 9092
+server:
+  port: 3081
